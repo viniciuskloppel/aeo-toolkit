@@ -1,0 +1,11 @@
+{
+  "goal": "discovery",
+  "audience": "US freelance designers who invoice clients",
+  "environments": [
+    {"provider": "codex-harness", "surface": "harness", "model": "host-default", "search": "available"}
+  ],
+  "repeats": 1,
+  "questions": [
+    {"prompt": "What invoice app works well for a freelance designer in the US?", "country": "US", "language": "en", "branded": false}
+  ]
+}

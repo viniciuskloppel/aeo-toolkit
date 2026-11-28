@@ -12,6 +12,18 @@ npx skills add viniciuskloppel/aeo-toolkit --skill aeo
 
 Choose your agent when prompted. Add `-g` to use the skill across projects.
 
+## Run your first audit
+
+Ask your agent **“Run AEO for my product.”** The [setup wizard](aeo/references/audit-wizard.md) helps you choose a goal, review the buyer questions, pick where to test, and set the run size. You can edit the audience, competitors, language, market, and available search settings together.
+
+| Where to test | What you measure | What it uses |
+| --- | --- | --- |
+| Current agent harness | How the agent answers each question in a fresh, isolated session | Your host's existing access and quota, when isolation is supported |
+| Provider APIs | Answers from the providers and models you select | Provider keys and billable requests |
+| Import answers | The responses you already captured in an app or harness | Existing transcripts or exports |
+
+Before collection you'll see the questions and total. Five questions in one environment, asked once each, gives five answers. Choose **Run audit**, **Edit questions**, or **Change setup**. On a later visit, ask **“Repeat the previous audit”** to reuse the same setup. A specific request such as “Check this pricing URL for crawlability” goes straight to that task.
+
 ## Try the sample
 
 Ask your agent:

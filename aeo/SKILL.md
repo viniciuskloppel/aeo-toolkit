@@ -36,6 +36,8 @@ discover questions -> run across models/countries -> score -> diagnose sources &
 
 ## Start with the request
 
+For a broad invocation, new visibility measurement, or repeat audit, follow the [audit wizard](references/audit-wizard.md). It previews the buyer questions, supported collection methods, settings, and run size. Use its harness, API, or import workflow and save the accepted plan. If the user already chose a task, reuse those choices.
+
 Quick routing for narrow requests:
 
 - "Is our site blocking AI crawlers?" -> phase 5 only.
@@ -90,7 +92,7 @@ Copy this checklist into your working notes and tick it off:
 AEO progress
 - [ ] 0. Brand config written (assets/brand-config.example.json)
 - [ ] 1. Seed questions mined from calls/tickets/Reddit; matrix built (branded vs unbranded split)
-- [ ] 2. Baseline run: >=4 engines, API + consumer-app sample, >=2 countries, 3 repeats
+- [ ] 2. Baseline run: accepted questions, environments, markets and repeats collected; coverage recorded
 - [ ] 3. Scored: mention / citation / recommendation / position / SOV; new competitors; no-winner prompts
 - [ ] 4. Cited domains ranked; why-they-win notes; wrong-claim -> source trace list
 - [ ] 5. robots.txt + WAF/CDN + no-JS + logs + indexing checked
@@ -101,7 +103,7 @@ AEO progress
 - [ ] 11. Fixes shipped; same prompts rerun; diff reported; cadence scheduled
 ```
 
-Pipeline (all scripts print `--help`; add `--dry-run` to use bundled sample data):
+Example API pipeline (all scripts print `--help`; add `--dry-run` to use bundled sample data):
 
 ```bash
 S=scripts   # paths relative to this skill's folder
@@ -123,7 +125,7 @@ Validate as you go (feedback loop): after each script, open its summary output a
 2. **Mention, citation and recommendation are three different metrics.** Being cited while a competitor is recommended is a loss, not a win.
 3. **Record where, not just whether.** Keep position in the list, which model, country, persona and date.
 4. **Answers are non-deterministic.** Run each prompt 3+ times per engine and report rates, not single answers. Treat changes under ~10 percentage points on small samples as noise until reruns confirm.
-5. **APIs are not the apps.** API answers differ from ChatGPT/Gemini/Perplexity consumer apps (memory, location, model routing, search backend). Calibrate with a consumer-app sample every cycle.
+5. **APIs are not the apps.** API answers differ from ChatGPT/Gemini/Perplexity consumer apps (memory, location, model routing, search backend). Label the measured surface and use a consumer-app sample when that experience is in scope.
 6. **Don't invent stats or claims.** Every number in a report comes from the run data or a cited source. Fixes must be true: never plant fake reviews, astroturf Reddit, or hide text for bots (cloaking).
 7. **Fix the source, not the symptom.** Wrong AI claims usually trace to a specific page (yours or a third party's). Find it, fix it, then rerun.
 8. **Prioritize by customer impact.** Gaps on high-intent, high-volume buyer questions beat vanity prompts.

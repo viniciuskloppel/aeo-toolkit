@@ -34,9 +34,26 @@ discover questions -> run across models/countries -> score -> diagnose sources &
    |---- rerun & compare <- ship fixes <- prioritize by customer impact <-
 ```
 
-## Before you start
+## Start with the request
 
-Collect (ask the user only for what you can't find yourself):
+Quick routing for narrow requests:
+
+- "Is our site blocking AI crawlers?" -> phase 5 only.
+- "What does ChatGPT say about us / our pricing?" -> phase 1 (branded prompts) + 2 + 3 accuracy check.
+- "Why does AI recommend competitor X?" -> phases 2-4.
+- "AI says something wrong about us" -> phase 4 (trace source) + 7 (get it corrected) + 6.
+- "Do Cursor / Claude Code use our SDK correctly?" -> phase 9.
+- "Is AEO working / how much traffic?" -> phases 8 + 11.
+
+For a sample request, read `assets/sample/run_baseline.jsonl` directly. Pick a matching record, quote its answer, and list the citations from that same record. Label it as mock data. For aggregate sample scores, run `score_answers.py --dry-run` and inspect its outputs.
+
+For a single-page crawl check, start with the URL and phase 5. For a live smoke test, use the requested provider, market, prompt count, and repeats. Use the full intake and end-to-end checklist for a full baseline. Ask only for inputs needed by the selected phase that you cannot infer from the project.
+
+Before the first Python script, check `python3 --version` in the execution environment. If Python 3.9+ is missing, explain which step needs it and how to make it available there. Playbooks and sample records can be read directly.
+
+## Full baseline intake
+
+Collect:
 
 1. Brand name, aliases, domains, one-line positioning, current pricing and plans.
 2. Competitor list (it will grow during the work), category name(s) buyers use.
@@ -45,7 +62,7 @@ Collect (ask the user only for what you can't find yourself):
 5. Is it a developer tool / SDK / API? If yes, include phase 9.
 6. Scope: full program, or one phase (e.g. "just check our robots.txt").
 
-Write these into a brand config (template: `assets/brand-config.example.json`). Every script reads it.
+Save the brand configuration in the project workspace using `assets/brand-config.example.json` as the template. Resolve scripts and bundled assets relative to the installed skill directory. Write run data and scores to the project workspace.
 
 ## Phases and which file to read
 
@@ -64,15 +81,6 @@ Read a reference file **only when you start that phase**. Each one is self-conta
 | 9 | Devtools: coding agents recommend and use you | [references/09-devtools-coding-agents.md](references/09-devtools-coding-agents.md) | - |
 | 10 | Tools, APIs, budget, team | [references/10-tooling-and-stack.md](references/10-tooling-and-stack.md) | - |
 | 11 | Rerun, compare, repeat on a cadence | [references/11-operating-cadence.md](references/11-operating-cadence.md) | `diff_runs.py` |
-
-Quick routing for narrow requests:
-
-- "Is our site blocking AI crawlers?" -> phase 5 only.
-- "What does ChatGPT say about us / our pricing?" -> phase 1 (branded prompts) + 2 + 3 accuracy check.
-- "Why does AI recommend competitor X?" -> phases 2-4.
-- "AI says something wrong about us" -> phase 4 (trace source) + 7 (get it corrected) + 6.
-- "Do Cursor / Claude Code use our SDK correctly?" -> phase 9.
-- "Is AEO working / how much traffic?" -> phases 8 + 11.
 
 ## The end-to-end workflow
 
@@ -124,7 +132,7 @@ Validate as you go (feedback loop): after each script, open its summary output a
 
 ## Output contract
 
-Deliver in this order (template: `assets/report-template.md`; scorecard: `assets/scorecard-template.csv`):
+For a narrow request, report the finding and supporting evidence from the selected phase. For a full audit, deliver in this order (template: `assets/report-template.md`; scorecard: `assets/scorecard-template.csv`):
 
 1. **Executive summary**: 3-5 bullets, biggest gap, biggest win, top 3 actions.
 2. **Scorecard**: mention rate, citation rate, recommendation rate, avg position, share of voice vs every competitor, by engine and country (unbranded prompts only).

@@ -1,0 +1,21 @@
+# Sample robots.txt with typical audit findings (used by check_crawlability.py --dry-run)
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: PerplexityBot
+Allow: /blog/
+Disallow: /pricing
+
+User-Agent: __usage_ai-training
+Disallow: /
+
+User-agent: *
+Disallow: /app/
+Disallow: /*?session=
+Allow: /app/signup$
+
+Sitemap: https://ledgerly.example/sitemap.xml

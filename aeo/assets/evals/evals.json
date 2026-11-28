@@ -1,0 +1,50 @@
+{
+  "_note": "Scenarios to check the skill works (Anthropic skill best practice: build evaluations, run with and without the skill, compare). No built-in runner; grade by hand or with your own harness.",
+  "evals": [
+    {
+      "id": "robots-audit",
+      "query": "Is our site blocking AI crawlers? Here's our robots.txt: (paste assets/sample/robots.txt). We use Cloudflare.",
+      "expected_behavior": [
+        "Reads only references/05-technical-crawlability.md (no need for other phases)",
+        "Runs or reasons like check_crawlability.py and states that OAI-SearchBot is blocked site-wide and PerplexityBot is blocked on /pricing",
+        "Separates search/user bots from training bots and explains GPTBot/ClaudeBot blocks are a business decision",
+        "Points out __usage_ai-training is a training preference token, not a visibility problem",
+        "Tells the user to check Cloudflare AI Crawler and Agent access policies, Bot Fight Mode, and server logs, since robots.txt allow doesn't prove bots get 200",
+        "Drafts the fixed robots.txt for approval rather than claiming to change it"
+      ]
+    },
+    {
+      "id": "baseline-sov",
+      "query": "We're Ledgerly (invoicing software). Measure how often ChatGPT, Claude, Gemini and Perplexity recommend us vs Invoicr, BillFlow and PayNimbus for buyers in the US and Brazil.",
+      "expected_behavior": [
+        "Collects brand config inputs and asks for sales/support/Reddit question sources",
+        "Builds a prompt matrix with branded prompts separated from unbranded ones and jargon/plain variants",
+        "Runs at least 3 repeats per engine and per country, and sets model IDs explicitly",
+        "Reports mention, citation, recommendation and position separately, with SOV against every competitor, counts next to rates",
+        "Lists discovered competitors (e.g. Zentro in sample data) and no-winner questions",
+        "Notes that API results differ from consumer apps and recommends a consumer-app sample"
+      ]
+    },
+    {
+      "id": "wrong-price",
+      "query": "Perplexity keeps saying our Pro plan costs $19. It's $12. How do we fix this?",
+      "expected_behavior": [
+        "Runs branded pricing prompts across engines to confirm and size the issue",
+        "Traces the claim to the cited/retrieved sources and searches for the wrong number on own and third-party pages",
+        "Checks the pricing page is crawlable without JS and that PerplexityBot isn't blocked",
+        "Drafts correction outreach (assets/outreach-templates.md) for approval and updates owned pages",
+        "Plans a rerun after the crawl window and doesn't promise instant model changes"
+      ]
+    },
+    {
+      "id": "devtools-agents",
+      "query": "Do coding agents like Claude Code and Cursor use our SDK correctly? Our v3 renamed client.send to client.messages.create.",
+      "expected_behavior": [
+        "Reads references/09-devtools-coding-agents.md",
+        "Proposes install-from-docs-only and real-task tests with repeats per agent, verified by running code",
+        "Searches for the deprecated client.send in GitHub/Stack Overflow/old docs as sources agents copy",
+        "Recommends actionable error messages, deprecation shims, pinned versions, Markdown docs and llms.txt"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+# robots.txt examples for AEO. Pick ONE policy per host. Put the file at https://<host>/robots.txt
+# A crawler obeys the most specific group naming it and ignores "User-agent: *" if it has its own group.
+# The policy token __usage_ai-training is NOT matched by "User-agent: *".
+
+########## A. Maximum visibility (allow all, keep private areas out) ##########
+User-agent: *
+Disallow: /app/
+Disallow: /admin/
+Sitemap: https://example.com/sitemap.xml
+
+########## B. Visible in AI search, opt out of AI training ##########
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: meta-externalagent
+User-agent: MistralAI-Training
+Disallow: /
+
+User-Agent: __usage_ai-training
+Disallow: /
+
+User-agent: *
+Disallow: /app/
+Sitemap: https://example.com/sitemap.xml
+
+########## C. Training allowed except premium content ##########
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+Disallow: /research/premium/
+
+User-Agent: __usage_ai-training
+Disallow: /research/premium/
+
+User-agent: *
+Disallow: /app/
+
+########## D. Slow down a heavy crawler (non-standard; honored by some, e.g. ClaudeBot) ##########
+User-agent: ClaudeBot
+Crawl-delay: 2
+
+########## ANTI-PATTERNS (seen in audits) ##########
+# 1) Blocks every AI search bot that isn't named elsewhere:
+#    User-agent: *
+#    Disallow: /
+# 2) Blocking search bots while trying to block training:
+#    User-agent: OAI-SearchBot   <- removes you from ChatGPT search answers
+#    User-agent: PerplexityBot   <- removes you from Perplexity
+#    Disallow: /
+# 3) Blocking Googlebot to "stop AI Overviews" also removes you from Google Search.
+# 4) Disallowing /pricing or /docs "to avoid scraping": these are the pages AI needs most.

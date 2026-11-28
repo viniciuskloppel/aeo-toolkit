@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+*.env
+.DS_Store
+# your own working data (keep secrets and client data out of the repo)
+runs/
+scores/
+brand.json
+seeds.csv
+prompts.csv
+*.log
+!aeo/assets/sample/access.log

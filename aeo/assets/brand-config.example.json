@@ -1,0 +1,35 @@
+{
+  "_help": "Copy to brand.json and edit. Used by build_prompt_matrix.py, score_answers.py, cited_domains.py, diff_runs.py.",
+  "brand": {
+    "name": "Ledgerly",
+    "aliases": ["Ledgerly", "Ledgerly.io", "Ledgerly Invoicing"],
+    "domains": ["ledgerly.example", "docs.ledgerly.example"]
+  },
+  "competitors": [
+    {"name": "Invoicr", "aliases": ["Invoicr"], "domains": ["invoicr.example"]},
+    {"name": "BillFlow", "aliases": ["BillFlow", "Bill Flow"], "domains": ["billflow.example"]},
+    {"name": "PayNimbus", "aliases": ["PayNimbus", "Pay Nimbus"], "domains": ["paynimbus.example"]}
+  ],
+  "category": ["invoicing software", "invoice app"],
+  "personas": ["freelance designer", "10-person agency owner", "bookkeeper serving small businesses"],
+  "budgets": ["free", "under $20 a month", "any budget"],
+  "countries": [
+    {"code": "US", "name": "the US", "language": "en"},
+    {"code": "BR", "name": "Brazil", "language": "pt-BR"}
+  ],
+  "use_cases": ["recurring invoices", "multi-currency invoicing", "getting paid faster"],
+  "integrations": ["Xero", "QuickBooks", "Stripe"],
+  "facts": {
+    "allowed_prices": ["$0", "$12", "$29", "R$ 59", "R$59"],
+    "false_claims": ["free forever unlimited", "acquired by", "no API", "only available in the US"],
+    "must_mention": ["free plan"],
+    "confusable_entities": ["Ledgerly Accounting LLC", "LedgerLy Crypto"]
+  },
+  "scoring": {
+    "recommendation_phrases": ["i recommend", "i'd recommend", "we recommend", "best overall", "best choice", "top pick", "go with", "your best bet", "best option", "is the best", "is ideal", "best for", "winner", "start with"],
+    "negative_phrases": ["not recommended", "avoid", "wouldn't recommend", "would not recommend", "buggy", "expensive", "poor support", "outdated", "limited"],
+    "positive_words": ["easy", "affordable", "intuitive", "reliable", "fast", "great", "excellent", "popular", "powerful", "flexible"],
+    "stop_words": ["Pricing", "Pros", "Cons", "Features", "Best", "Free", "Summary", "Conclusion", "Overview", "Note", "Option", "Options", "Key", "Bottom Line", "Ease", "Price", "Integrations", "Recommendation", "Why", "What", "How"]
+  },
+  "ai_referrers": ["chatgpt.com", "chat.openai.com", "perplexity.ai", "gemini.google.com", "claude.ai", "copilot.microsoft.com", "meta.ai", "grok.com", "chat.mistral.ai", "chat.deepseek.com"]
+}

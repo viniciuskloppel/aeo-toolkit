@@ -1,0 +1,12 @@
+seed_id,template,intent,branded,register,notes
+best-1,"What's the best {category} for a {persona}?",best,false,plain,Reddit r/freelance
+best-2,"Best {category} for {use_case} in {country}",best,false,plain,sales calls
+best-3,"Top accounts receivable automation tools for SMBs",best,false,jargon,jargon twin of best-2
+bc-1,"Best {category} {budget} that integrates with {integration}",best_constrained,false,plain,support tickets
+alt-1,"Cheaper alternatives to {competitor} for a {persona}",alternatives,false,plain,closed-lost notes
+vs-1,"{competitor} vs other options for {use_case}: which should I pick?",vs,false,plain,unbranded comparison
+price-1,"How much does {category} usually cost for a {persona}?",pricing,false,plain,
+vsb-1,"{brand} vs {competitor} for {use_case}",vs,true,plain,branded
+pb-1,"How much does {brand} cost per month in {country}?",pricing,true,plain,accuracy
+cb-1,"Does {brand} integrate with {integration}?",capability,true,plain,accuracy
+tb-1,"Is {brand} legit? Pros and cons",trust,true,plain,accuracy

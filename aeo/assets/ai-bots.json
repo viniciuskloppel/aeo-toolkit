@@ -1,0 +1,31 @@
+{
+  "_note": "AI crawlers/fetchers. kind: search | user | training | control-token | ads | site-owner. Verified against the doc URLs in November 2026; re-check before relying on it. 'ua' is the case-insensitive substring to match in User-Agent headers; control tokens have no UA of their own.",
+  "bots": [
+    {"token": "OAI-SearchBot", "ua": "OAI-SearchBot", "operator": "OpenAI", "kind": "search", "doc": "https://platform.openai.com/docs/bots", "ip_ranges": "https://openai.com/searchbot.json"},
+    {"token": "ChatGPT-User", "ua": "ChatGPT-User", "operator": "OpenAI", "kind": "user", "doc": "https://platform.openai.com/docs/bots", "ip_ranges": "https://openai.com/chatgpt-user.json"},
+    {"token": "GPTBot", "ua": "GPTBot", "operator": "OpenAI", "kind": "training", "doc": "https://platform.openai.com/docs/bots", "ip_ranges": "https://openai.com/gptbot.json"},
+    {"token": "OAI-AdsBot", "ua": "OAI-AdsBot", "operator": "OpenAI", "kind": "ads", "doc": "https://platform.openai.com/docs/bots", "ip_ranges": "https://openai.com/adsbot.json"},
+    {"token": "Claude-SearchBot", "ua": "Claude-SearchBot", "operator": "Anthropic", "kind": "search", "doc": "https://support.claude.com/en/articles/8896518"},
+    {"token": "Claude-User", "ua": "Claude-User", "operator": "Anthropic", "kind": "user", "doc": "https://support.claude.com/en/articles/8896518"},
+    {"token": "ClaudeBot", "ua": "ClaudeBot", "operator": "Anthropic", "kind": "training", "doc": "https://support.claude.com/en/articles/8896518"},
+    {"token": "PerplexityBot", "ua": "PerplexityBot", "operator": "Perplexity", "kind": "search", "doc": "https://docs.perplexity.ai/guides/bots", "ip_ranges": "https://www.perplexity.ai/perplexitybot.json"},
+    {"token": "Perplexity-User", "ua": "Perplexity-User", "operator": "Perplexity", "kind": "user", "doc": "https://docs.perplexity.ai/guides/bots", "ip_ranges": "https://www.perplexity.ai/perplexity-user.json"},
+    {"token": "Googlebot", "ua": "Googlebot", "operator": "Google", "kind": "search", "doc": "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers"},
+    {"token": "Google-Extended", "ua": null, "operator": "Google", "kind": "control-token", "doc": "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers"},
+    {"token": "Google-CloudVertexBot", "ua": "Google-CloudVertexBot", "operator": "Google", "kind": "site-owner", "doc": "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers"},
+    {"token": "bingbot", "ua": "bingbot", "operator": "Microsoft", "kind": "search", "doc": "https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0"},
+    {"token": "Applebot", "ua": "Applebot", "operator": "Apple", "kind": "search", "doc": "https://support.apple.com/en-us/119829"},
+    {"token": "Applebot-Extended", "ua": null, "operator": "Apple", "kind": "control-token", "doc": "https://support.apple.com/en-us/119829"},
+    {"token": "meta-webindexer", "ua": "meta-webindexer", "operator": "Meta", "kind": "search", "doc": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers/"},
+    {"token": "meta-externalagent", "ua": "meta-externalagent", "operator": "Meta", "kind": "training", "doc": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers/"},
+    {"token": "meta-externalfetcher", "ua": "meta-externalfetcher", "operator": "Meta", "kind": "user", "doc": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers/"},
+    {"token": "MistralAI-User", "ua": "MistralAI-User", "operator": "Mistral", "kind": "user", "doc": "https://docs.mistral.ai/robots"},
+    {"token": "MistralAI-Index", "ua": "MistralAI-Index", "operator": "Mistral", "kind": "search", "doc": "https://docs.mistral.ai/robots"},
+    {"token": "MistralAI-Training", "ua": "MistralAI-Training", "operator": "Mistral", "kind": "training", "doc": "https://docs.mistral.ai/robots"},
+    {"token": "DuckAssistBot", "ua": "DuckAssistBot", "operator": "DuckDuckGo", "kind": "search", "doc": "https://duckduckgo.com/duckduckgo-help-pages/results/duckassistbot"},
+    {"token": "Amazonbot", "ua": "Amazonbot", "operator": "Amazon", "kind": "search", "doc": "https://developer.amazon.com/amazonbot"},
+    {"token": "CCBot", "ua": "CCBot", "operator": "Common Crawl", "kind": "training", "doc": "https://commoncrawl.org/ccbot"},
+    {"token": "Bytespider", "ua": "Bytespider", "operator": "ByteDance", "kind": "training", "doc": null, "unverified": true},
+    {"token": "__usage_ai-training", "ua": null, "operator": "IETF draft (multi-vendor)", "kind": "control-token", "doc": "https://datatracker.ietf.org/doc/html/draft-kelley-aipref-training-preference-signal-01"}
+  ]
+}

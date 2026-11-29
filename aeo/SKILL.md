@@ -34,9 +34,28 @@ discover questions -> run across models/countries -> score -> diagnose sources &
    |---- rerun & compare <- ship fixes <- prioritize by customer impact <-
 ```
 
-## Before you start
+## Start with the request
 
-Collect (ask the user only for what you can't find yourself):
+For a broad invocation, new visibility measurement, or repeat audit, follow the [audit wizard](references/audit-wizard.md). It previews the buyer questions, supported collection methods, settings, and run size. Use its harness, API, or import workflow and save the accepted plan. If the user already chose a task, reuse those choices.
+
+Quick routing for narrow requests:
+
+- "Is our site blocking AI crawlers?" -> phase 5 only.
+- "What does ChatGPT say about us / our pricing?" -> phase 1 (branded prompts) + 2 + 3 accuracy check.
+- "Why does AI recommend competitor X?" -> phases 2-4.
+- "AI says something wrong about us" -> phase 4 (trace source) + 7 (get it corrected) + 6.
+- "Do Cursor / Claude Code use our SDK correctly?" -> phase 9.
+- "Is AEO working / how much traffic?" -> phases 8 + 11.
+
+For a sample request, read `assets/sample/run_baseline.jsonl` directly. Pick a matching record, quote its answer, and list the citations from that same record. Label it as mock data. For aggregate sample scores, run `score_answers.py --dry-run` and inspect its outputs.
+
+For a single-page crawl check, start with the URL and phase 5. For a live smoke test, use the requested provider, market, prompt count, and repeats. Use the full intake and end-to-end checklist for a full baseline. Ask only for inputs needed by the selected phase that you cannot infer from the project.
+
+Before the first Python script, check `python3 --version` in the execution environment. If Python 3.9+ is missing, explain which step needs it and how to make it available there. Playbooks and sample records can be read directly.
+
+## Full baseline intake
+
+Collect:
 
 1. Brand name, aliases, domains, one-line positioning, current pricing and plans.
 2. Competitor list (it will grow during the work), category name(s) buyers use.
@@ -45,7 +64,7 @@ Collect (ask the user only for what you can't find yourself):
 5. Is it a developer tool / SDK / API? If yes, include phase 9.
 6. Scope: full program, or one phase (e.g. "just check our robots.txt").
 
-Write these into a brand config (template: `assets/brand-config.example.json`). Every script reads it.
+Save the brand configuration in the project workspace using `assets/brand-config.example.json` as the template. Resolve scripts and bundled assets relative to the installed skill directory. Write run data and scores to the project workspace.
 
 ## Phases and which file to read
 
@@ -65,15 +84,6 @@ Read a reference file **only when you start that phase**. Each one is self-conta
 | 10 | Tools, APIs, budget, team | [references/10-tooling-and-stack.md](references/10-tooling-and-stack.md) | - |
 | 11 | Rerun, compare, repeat on a cadence | [references/11-operating-cadence.md](references/11-operating-cadence.md) | `diff_runs.py` |
 
-Quick routing for narrow requests:
-
-- "Is our site blocking AI crawlers?" -> phase 5 only.
-- "What does ChatGPT say about us / our pricing?" -> phase 1 (branded prompts) + 2 + 3 accuracy check.
-- "Why does AI recommend competitor X?" -> phases 2-4.
-- "AI says something wrong about us" -> phase 4 (trace source) + 7 (get it corrected) + 6.
-- "Do Cursor / Claude Code use our SDK correctly?" -> phase 9.
-- "Is AEO working / how much traffic?" -> phases 8 + 11.
-
 ## The end-to-end workflow
 
 Copy this checklist into your working notes and tick it off:
@@ -82,7 +92,7 @@ Copy this checklist into your working notes and tick it off:
 AEO progress
 - [ ] 0. Brand config written (assets/brand-config.example.json)
 - [ ] 1. Seed questions mined from calls/tickets/Reddit; matrix built (branded vs unbranded split)
-- [ ] 2. Baseline run: >=4 engines, API + consumer-app sample, >=2 countries, 3 repeats
+- [ ] 2. Baseline run: accepted questions, environments, markets and repeats collected; coverage recorded
 - [ ] 3. Scored: mention / citation / recommendation / position / SOV; new competitors; no-winner prompts
 - [ ] 4. Cited domains ranked; why-they-win notes; wrong-claim -> source trace list
 - [ ] 5. robots.txt + WAF/CDN + no-JS + logs + indexing checked
@@ -93,7 +103,7 @@ AEO progress
 - [ ] 11. Fixes shipped; same prompts rerun; diff reported; cadence scheduled
 ```
 
-Pipeline (all scripts print `--help`; add `--dry-run` to use bundled sample data):
+Example API pipeline (all scripts print `--help`; add `--dry-run` to use bundled sample data):
 
 ```bash
 S=scripts   # paths relative to this skill's folder
@@ -115,7 +125,7 @@ Validate as you go (feedback loop): after each script, open its summary output a
 2. **Mention, citation and recommendation are three different metrics.** Being cited while a competitor is recommended is a loss, not a win.
 3. **Record where, not just whether.** Keep position in the list, which model, country, persona and date.
 4. **Answers are non-deterministic.** Run each prompt 3+ times per engine and report rates, not single answers. Treat changes under ~10 percentage points on small samples as noise until reruns confirm.
-5. **APIs are not the apps.** API answers differ from ChatGPT/Gemini/Perplexity consumer apps (memory, location, model routing, search backend). Calibrate with a consumer-app sample every cycle.
+5. **APIs are not the apps.** API answers differ from ChatGPT/Gemini/Perplexity consumer apps (memory, location, model routing, search backend). Label the measured surface and use a consumer-app sample when that experience is in scope.
 6. **Don't invent stats or claims.** Every number in a report comes from the run data or a cited source. Fixes must be true: never plant fake reviews, astroturf Reddit, or hide text for bots (cloaking).
 7. **Fix the source, not the symptom.** Wrong AI claims usually trace to a specific page (yours or a third party's). Find it, fix it, then rerun.
 8. **Prioritize by customer impact.** Gaps on high-intent, high-volume buyer questions beat vanity prompts.
@@ -124,7 +134,7 @@ Validate as you go (feedback loop): after each script, open its summary output a
 
 ## Output contract
 
-Deliver in this order (template: `assets/report-template.md`; scorecard: `assets/scorecard-template.csv`):
+For a narrow request, report the finding and supporting evidence from the selected phase. For a full audit, deliver in this order (template: `assets/report-template.md`; scorecard: `assets/scorecard-template.csv`):
 
 1. **Executive summary**: 3-5 bullets, biggest gap, biggest win, top 3 actions.
 2. **Scorecard**: mention rate, citation rate, recommendation rate, avg position, share of voice vs every competitor, by engine and country (unbranded prompts only).

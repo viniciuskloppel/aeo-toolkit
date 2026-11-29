@@ -1,5 +1,7 @@
 # Phase 2: Run prompts across models, apps and countries
 
+For collection choices, isolated harness sessions, imports, and repeat audits, follow the [audit wizard](audit-wizard.md). The API commands below apply when the user chooses that surface.
+
 Contents
 1. What to test and why each surface differs
 2. API runs with `run_prompts.py` (per-provider details)
@@ -25,7 +27,7 @@ Contents
 | Google AI Overviews / AI Mode | SERP APIs or manual | Triggered per query and location; not available as an LLM API |
 | Copilot, Meta AI, Grok, DeepSeek, regional assistants | Manual / automation | Add if your buyers use them (check referral data, phase 8) |
 
-Rule: **APIs measure the model's tendencies at scale; consumer apps measure what buyers see.** Do both. Use APIs for hundreds of prompts x repeats; use a consumer-app sample (20-50 high-intent prompts) every cycle to check the API numbers are pointing the same way. If they diverge strongly, weight the app sample in the report and say so.
+Rule: **APIs measure the model's tendencies at scale; consumer apps measure what buyers see.** Use the surfaces selected in the audit plan. Use APIs for hundreds of prompts x repeats; use a consumer-app sample (20-50 high-intent prompts) every cycle to check the API numbers are pointing the same way. If they diverge strongly, weight the app sample in the report and say so.
 
 ## 2. API runs with `run_prompts.py`
 
@@ -54,7 +56,7 @@ Use the same system prompt for all providers: none, or a neutral one. Don't tell
 
 Options, from cheapest to most scalable:
 
-1. **Manual protocol** (always do a small sample): fresh logged-out or new-account session, incognito, memory/personalization off, location set via VPN to the target country, one prompt per new chat. Paste answer text and all source links into the sheet with the same `prompt_id`. Screenshot high-stakes answers.
+1. **Manual protocol** (when the app is in scope): fresh logged-out or new-account session, incognito, memory/personalization off, location set via VPN to the target country, one prompt per new chat. Paste answer text and all source links into the sheet with the same `prompt_id`. Screenshot high-stakes answers.
 2. **Browser automation** you run yourself (Playwright/Puppeteer) with separate browser profiles per country and residential or datacenter proxies. Respect each product's terms of service; many prohibit automated access, so check before building this, and prefer vendor data if in doubt.
 3. **AI visibility tracking vendors** that already collect consumer-app answers by country (see `10-tooling-and-stack.md`). Ask each vendor whether they scrape the real UI or call APIs, how often, from which locations, logged-in or not.
 
